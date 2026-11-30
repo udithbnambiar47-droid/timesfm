@@ -1,0 +1,204 @@
+Directory structure:
+└── udithbnambiar47-droid-timesfm/
+    ├── README.md
+    ├── AGENTS.md
+    ├── git.txt
+    ├── LICENSE
+    ├── pyproject.toml
+    ├── requirements.txt
+    ├── src/
+    │   ├── timesfm/
+    │   │   ├── __init__.py
+    │   │   ├── configs.py
+    │   │   ├── py.typed
+    │   │   ├── flax/
+    │   │   │   ├── __init__.py
+    │   │   │   ├── dense.py
+    │   │   │   ├── normalization.py
+    │   │   │   ├── transformer.py
+    │   │   │   └── util.py
+    │   │   ├── timesfm_2p5/
+    │   │   │   ├── timesfm_2p5_base.py
+    │   │   │   ├── timesfm_2p5_flax.py
+    │   │   │   └── timesfm_2p5_torch.py
+    │   │   ├── torch/
+    │   │   │   ├── __init__.py
+    │   │   │   ├── dense.py
+    │   │   │   ├── normalization.py
+    │   │   │   ├── transformer.py
+    │   │   │   └── util.py
+    │   │   └── utils/
+    │   │       └── xreg_lib.py
+    │   └── timesfm3/
+    │       ├── __init__.py
+    │       ├── backward_compat_test.py
+    │       ├── configs.py
+    │       ├── cpm_revin_refine.py
+    │       ├── dense.py
+    │       ├── evaluator.py
+    │       ├── model.py
+    │       ├── normalization.py
+    │       ├── timesfm3_forecaster.py
+    │       ├── transformations.py
+    │       ├── transformer.py
+    │       ├── util.py
+    │       ├── mlx/
+    │       │   ├── __init__.py
+    │       │   ├── configs.py
+    │       │   ├── cpm_revin_refine.py
+    │       │   ├── dense.py
+    │       │   ├── model.py
+    │       │   ├── model_parity_test.py
+    │       │   ├── normalization.py
+    │       │   ├── timesfm3_forecaster.py
+    │       │   ├── timesfm3_forecaster_test.py
+    │       │   ├── transformations.py
+    │       │   ├── transformer.py
+    │       │   └── util.py
+    │       └── torch/
+    │           ├── __init__.py
+    │           ├── configs.py
+    │           ├── cpm_revin_refine.py
+    │           ├── cpm_revin_refine_test.py
+    │           ├── dense.py
+    │           ├── evaluator.py
+    │           ├── evaluator_test.py
+    │           ├── model.py
+    │           ├── model_test.py
+    │           ├── normalization.py
+    │           ├── primitives_test.py
+    │           ├── timesfm3_forecaster.py
+    │           ├── timesfm3_forecaster_test.py
+    │           ├── transformations.py
+    │           ├── transformer.py
+    │           ├── transformer_test.py
+    │           └── util.py
+    ├── tests/
+    │   ├── __init__.py
+    │   ├── test_base_utils.py
+    │   ├── test_configs.py
+    │   ├── test_cpm_anchor_selection.py
+    │   ├── test_csv_time_grid.py
+    │   ├── test_force_flip_invariance.py
+    │   ├── test_forecast_inputs.py
+    │   ├── test_forecast_with_covariates.py
+    │   ├── test_forecaster_batch_horizon.py
+    │   ├── test_forecaster_output_ranks.py
+    │   ├── test_forecaster_query_validation.py
+    │   ├── test_input_normalization.py
+    │   ├── test_model_loading.py
+    │   ├── test_optional_backend_errors.py
+    │   ├── test_output_patch_gather.py
+    │   ├── test_running_stats_allocation.py
+    │   ├── test_stitch_output.py
+    │   ├── test_timesfm3_optional_backend_errors.py
+    │   ├── test_torch_layers.py
+    │   ├── test_torch_utils.py
+    │   └── test_xreg_lib.py
+    ├── timesfm-forecasting/
+    │   ├── SKILL.md
+    │   ├── examples/
+    │   │   ├── anomaly-detection/
+    │   │   │   ├── detect_anomalies.py
+    │   │   │   └── output/
+    │   │   │       └── anomaly_detection.json
+    │   │   ├── covariates-forecasting/
+    │   │   │   ├── demo_covariates.py
+    │   │   │   └── output/
+    │   │   │       ├── covariates_metadata.json
+    │   │   │       └── sales_with_covariates.csv
+    │   │   ├── finetuning/
+    │   │   │   ├── README.md
+    │   │   │   └── finetune_lora.py
+    │   │   └── global-temperature/
+    │   │       ├── README.md
+    │   │       ├── generate_animation_data.py
+    │   │       ├── generate_gif.py
+    │   │       ├── generate_html.py
+    │   │       ├── run_example.sh
+    │   │       ├── run_forecast.py
+    │   │       ├── temperature_anomaly.csv
+    │   │       ├── visualize_forecast.py
+    │   │       └── output/
+    │   │           ├── forecast_output.csv
+    │   │           └── forecast_output.json
+    │   ├── references/
+    │   │   ├── api_reference.md
+    │   │   ├── data_preparation.md
+    │   │   └── system_requirements.md
+    │   └── scripts/
+    │       ├── check_system.py
+    │       └── forecast_csv.py
+    ├── timesfm3-usage/
+    │   ├── benchmarks/
+    │   │   ├── README.md
+    │   │   ├── fev_bench/
+    │   │   │   ├── README.md
+    │   │   │   ├── fev_bench_timesfm3.ipynb
+    │   │   │   └── run_fev_bench.py
+    │   │   ├── gift_eval/
+    │   │   │   ├── README.md
+    │   │   │   ├── all_results.csv
+    │   │   │   ├── evaluate_all_gift.py
+    │   │   │   └── gift_eval_timesfm3.ipynb
+    │   │   └── time_bench/
+    │   │       ├── README.md
+    │   │       ├── run_time_bench.py
+    │   │       └── time_bench_timesfm3.ipynb
+    │   └── notebooks/
+    │       └── promotion_and_synthetic_parity_demo.ipynb
+    ├── v1/
+    │   ├── README.md
+    │   ├── LICENSE
+    │   ├── pyproject.toml
+    │   ├── TROUBLESHOOTING.md
+    │   ├── docs/
+    │   │   └── contributing.md
+    │   ├── experiments/
+    │   │   ├── baselines/
+    │   │   │   ├── __init__.py
+    │   │   │   └── timegpt_pipeline.py
+    │   │   ├── extended_benchmarks/
+    │   │   │   ├── README.md
+    │   │   │   ├── run_timegpt.py
+    │   │   │   ├── run_timesfm.py
+    │   │   │   └── utils.py
+    │   │   └── long_horizon_benchmarks/
+    │   │       ├── README.md
+    │   │       └── run_eval.py
+    │   ├── notebooks/
+    │   │   ├── covariates.ipynb
+    │   │   ├── finetuning.ipynb
+    │   │   └── finetuning_torch.ipynb
+    │   ├── peft/
+    │   │   ├── README.md
+    │   │   ├── finetune.py
+    │   │   ├── finetune.sh
+    │   │   └── usage.ipynb
+    │   ├── src/
+    │   │   ├── adapter/
+    │   │   │   ├── __init__.py
+    │   │   │   ├── dora_layers.py
+    │   │   │   ├── lora_layers.py
+    │   │   │   └── utils.py
+    │   │   ├── finetuning/
+    │   │   │   ├── __init__.py
+    │   │   │   ├── finetuning_example.py
+    │   │   │   └── finetuning_torch.py
+    │   │   └── timesfm/
+    │   │       ├── __init__.py
+    │   │       ├── data_loader.py
+    │   │       ├── patched_decoder.py
+    │   │       ├── pytorch_patched_decoder.py
+    │   │       ├── time_features.py
+    │   │       ├── timesfm_base.py
+    │   │       ├── timesfm_jax.py
+    │   │       ├── timesfm_torch.py
+    │   │       └── xreg_lib.py
+    │   └── tests/
+    │       ├── test_data_loader.py
+    │       └── test_timesfm.py
+    └── .github/
+        └── workflows/
+            ├── main.yml
+            └── manual_publish.yml
