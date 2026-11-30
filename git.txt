@@ -22,6 +22,9 @@
 8.  Star History Purpose: Visualize how a GitHub repository’s stars grow
     over time. Website: https://star-history.com/
 
+9.  Git ingest Purpose: is to convert any Git repository or local codebase into a single, structured, prompt-friendly text file so you      can easily feed entire projects into Large Language Models (LLMs) 
+    Websites: https://gitingest.com/
+
 Suggested combination: Use GitDiagram to understand architecture,
 DeepWiki to explore unfamiliar code, and Repomix to prepare repository
 context for an AI assistant.
