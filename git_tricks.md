@@ -25,6 +25,14 @@
 9.  Git ingest Purpose: is to convert any Git repository or local codebase into a single, structured, prompt-friendly text file so you      can easily feed entire projects into Large Language Models (LLMs) 
     Websites: https://gitingest.com/
 
+10. git reverse purpose: its purpose is to reverse-engineer an existing GitHub repository or website back into a single AI prompt
+
+11. explaingithub.com: The primary purpose of ExplainGitHub is to eliminate the time and friction required to understand an unfamiliar codebase.
+
+12. uithub.com: The main purpose of uithub is to turn an entire GitHub repository into a single, LLM-ready text prompt with a one-letter URL change (github.com → uithub.com).
+
+13. github1s.com : to open and read any GitHub repository inside a browser-based VS Code editor in "1 second"
+
 Suggested combination: Use GitDiagram to understand architecture,
 DeepWiki to explore unfamiliar code, and Repomix to prepare repository
 context for an AI assistant.
