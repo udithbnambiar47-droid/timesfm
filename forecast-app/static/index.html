@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forecast</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px}
+textarea,input,button{font:inherit;padding:8px;box-sizing:border-box}
+textarea{width:100%;height:120px}
+svg{width:100%;height:auto;margin-top:16px}
+</style></head><body>
+<h1>Time series forecast</h1>
+<p>Paste at least 8 numbers, oldest first (commas, spaces or new lines).</p>
+<textarea id="values">112,118,132,129,121,135,148,148,136,119,104,118,115,126,141,135,125,149,170,170,158,133,114,140</textarea>
+<p><label>Steps ahead <input id="horizon" type="number" min="1" max="256" value="12"></label>
+<button id="run">Forecast</button></p>
+<p id="msg" role="status"></p>
+<svg id="chart" viewBox="0 0 700 300" role="img" aria-label="History and forecast with 10-90% band"></svg>
+<pre id="out"></pre>
+<script>
+const $ = id => document.getElementById(id);
+$("run").onclick = async () => {
+  const tokens = $("values").value.split(/[\s,;]+/).filter(Boolean);
+  const values = tokens.map(Number);
+  if (values.length < 8 || values.some(v => !Number.isFinite(v))) {
+    $("msg").textContent = "Enter at least 8 valid numbers."; return;
+  }
+  $("run").disabled = true; $("msg").textContent = "Forecasting…";
+  $("chart").innerHTML = ""; $("out").textContent = "";
+  try {
+    const r = await fetch("/api/forecast", {method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({values, horizon: Number($("horizon").value)})});
+    if (!r.ok) throw new Error("Request failed (" + r.status + ")");
+    const d = await r.json();
+    draw(values, d);
+    $("msg").textContent = "Blue: history. Orange: forecast, shaded 10–90% range.";
+    $("out").textContent = d.forecast.map((v,i) => (i+1) + ": " + v.toFixed(2)).join("\n");
+  } catch (e) { $("msg").textContent = e.message; }
+  $("run").disabled = false;
+};
+function draw(hist, d) {
+  const all = hist.concat(d.lower, d.upper);
+  const min = all.reduce((a,b) => Math.min(a,b)), max = all.reduce((a,b) => Math.max(a,b));
+  const n = hist.length + d.forecast.length;
+  const x = i => 10 + i * 680 / (n - 1);
+  const y = v => 290 - (v - min) * 280 / ((max - min) || 1);
+  const pts = (a, o) => a.map((v,i) => x(i+o) + "," + y(v)).join(" ");
+  const o = hist.length;
+  const band = pts(d.upper, o) + " " + pts(d.lower, o).split(" ").reverse().join(" ");
+  $("chart").innerHTML =
+    `<polygon points="${band}" fill="#f59e0b" opacity=".25"/>` +
+    `<polyline points="${pts(hist,0)}" fill="none" stroke="#2563eb" stroke-width="2"/>` +
+    `<polyline points="${pts(d.forecast,o)}" fill="none" stroke="#d97706" stroke-width="2"/>`;
+}
+</script></body></html>
