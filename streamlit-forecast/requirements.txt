@@ -1,9 +1,9 @@
 --extra-index-url https://download.pytorch.org/whl/cpu
 torch
 timesfm @ git+https://github.com/google-research/timesfm.git@ea457bd17a31c7df4d392ceef30bcb170ae1272a
-jax==0.8.1
-jaxlib==0.8.1
-flax==0.12.2
+jax==0.10.2
+jaxlib==0.10.2
+flax==0.12.7
 optax
 einshape
 orbax-checkpoint
