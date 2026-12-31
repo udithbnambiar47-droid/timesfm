@@ -17,6 +17,10 @@ BACKENDS = {
 }
 
 
+def flax_available():
+    return importlib.util.find_spec("flax") is not None
+
+
 def mlx_available():
     return importlib.util.find_spec("mlx") is not None
 
@@ -32,16 +36,13 @@ def fill_gaps(x):
 
 
 def load_model(backend, bq=None):
-    if backend in ("torch25", "flax25"):
+    if backend == "torch25":
+        return compile_25(load_torch25())
+    if backend == "flax25":
         import timesfm
 
-        if backend == "torch25":
-            model = timesfm.TimesFM_2p5_200M_torch.from_pretrained(
-                "google/timesfm-2.5-200m-pytorch")
-        else:
-            model = timesfm.TimesFM_2p5_200M_flax.from_pretrained(
-                "google/timesfm-2.5-200m-flax")
-        return compile_25(model)
+        return compile_25(timesfm.TimesFM_2p5_200M_flax.from_pretrained(
+            "google/timesfm-2.5-200m-flax"))
     if backend == "torch30":
         from timesfm3 import TimesFM3Forecaster
 
@@ -62,6 +63,22 @@ def load_model(backend, bq=None):
         return TimesFM3Forecaster(project=creds.project_id, location=bq["location"],
                                   client=client, query_timeout=300)
     raise ValueError(f"Unknown backend: {backend}")
+
+
+def load_torch25(path=None):
+    """Load 2.5 without first building a randomly filled copy (saves ~1.5 GB)."""
+    import timesfm
+    import torch
+    from huggingface_hub import hf_hub_download
+    from safetensors.torch import load_file
+
+    path = path or hf_hub_download("google/timesfm-2.5-200m-pytorch",
+                                   "model.safetensors")
+    with torch.device("meta"):
+        model = timesfm.TimesFM_2p5_200M_torch()
+    model.model.load_state_dict(load_file(path), strict=True, assign=True)
+    model.model.eval()
+    return model
 
 
 def compile_25(model):
