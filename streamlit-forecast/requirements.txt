@@ -1,6 +1,20 @@
 --extra-index-url https://download.pytorch.org/whl/cpu
 torch
-timesfm[torch]==3.0.2
+timesfm @ git+https://github.com/google-research/timesfm.git@ea457bd17a31c7df4d392ceef30bcb170ae1272a
+jax==0.8.1
+jaxlib==0.8.1
+flax==0.12.2
+optax
+einshape
+orbax-checkpoint
+jaxtyping
+scikit-learn
+transformers==5.27.1
+peft==0.22.0
+accelerate
+google-cloud-bigquery
+pyarrow
 streamlit
 numpy
 pandas
+mlx>=0.32; sys_platform == "darwin" and platform_machine == "arm64"
