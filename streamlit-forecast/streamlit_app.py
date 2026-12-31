@@ -1,5 +1,6 @@
 """Streamlit front end for TimesFM."""
 import hmac
+import traceback
 
 import numpy as np
 import pandas as pd
@@ -123,8 +124,9 @@ def run(action):
     except ValueError as e:
         st.error(str(e))
     except Exception as e:
-        st.error(f"The model could not run ({type(e).__name__}). Check the app logs.")
-        print(repr(e))
+        detail = f": {e}" if isinstance(e, KeyError) else ""
+        st.error(f"The model could not run ({type(e).__name__}{detail}). Check the app logs.")
+        traceback.print_exc()
 
 
 forecast_tab, anomaly_tab, tune_tab = st.tabs(["Forecast", "Anomalies", "Fine-tune"])
