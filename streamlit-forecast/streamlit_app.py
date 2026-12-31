@@ -41,7 +41,8 @@ def bigquery_settings():
 
 # ---- sidebar ----
 bq, password = bigquery_settings()
-options = [k for k in engine.BACKENDS if k != "mlx30" or engine.mlx_available()]
+available = {"mlx30": engine.mlx_available(), "flax25": engine.flax_available()}
+options = [k for k in engine.BACKENDS if available.get(k, True)]
 backend = st.sidebar.selectbox("Model", options, format_func=engine.BACKENDS.get)
 ready = True
 if backend in ("torch30", "mlx30"):
